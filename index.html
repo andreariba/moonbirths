@@ -1,314 +1,462 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MoonBirths | Moon Phase and Birth Rate</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #f7f4ec;
-      --paper: #fffdf8;
-      --ink: #1f2a2c;
-      --muted: #5f6e70;
-      --accent: #0f766e;
-      --accent-soft: #d8efeb;
-      --line: #d6dedb;
-      --shadow: 0 18px 40px rgba(28, 47, 45, 0.09);
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MoonBirths | Moon Phase and Birth Rate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f7f4ec;
+  --paper: #fffdf8;
+  --ink: #1f2a2c;
+  --muted: #5f6e70;
+  --accent: #0f766e;
+  --accent-soft: #d8efeb;
+  --line: #d6dedb;
+  --shadow: 0 18px 40px rgba(28, 47, 45, 0.09);
+}
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
 
-    html {
-      scroll-behavior: smooth;
-    }
+body {
+  font-family: "Fraunces", Georgia, serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 12% 8%, #fff8d9 0%, rgba(255,248,217,0) 38%),
+    radial-gradient(circle at 87% 12%, #dff4f0 0%, rgba(223,244,240,0) 35%),
+    linear-gradient(180deg, #f5f1e6 0%, var(--bg) 45%, #f0ece2 100%);
+  line-height: 1.65;
+  min-height: 100vh;
+}
 
-    body {
-      font-family: "Fraunces", Georgia, serif;
-      color: var(--ink);
-      background:
-        radial-gradient(circle at 12% 8%, #fff8d9 0%, rgba(255, 248, 217, 0) 38%),
-        radial-gradient(circle at 87% 12%, #dff4f0 0%, rgba(223, 244, 240, 0) 35%),
-        linear-gradient(180deg, #f5f1e6 0%, var(--bg) 45%, #f0ece2 100%);
-      line-height: 1.65;
-      min-height: 100vh;
-    }
+.container {
+  width: min(1080px, 92vw);
+  margin: 0 auto;
+  padding: 2rem 0 4rem;
+}
 
-    .container {
-      width: min(1080px, 92vw);
-      margin: 0 auto;
-      padding: 2rem 0 4rem;
-    }
+/* Hero */
+.hero {
+  border: 1px solid var(--line);
+  background: linear-gradient(145deg, rgba(255,255,255,0.9), rgba(248,253,251,0.92));
+  box-shadow: var(--shadow);
+  border-radius: 1.1rem;
+  overflow: hidden;
+  margin-bottom: 2rem;
+  position: relative;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  right: -80px; top: -80px;
+  width: 220px; height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(15,118,110,0.24), rgba(15,118,110,0));
+  pointer-events: none;
+}
+.hero-content { padding: 2.2rem 2.3rem; }
 
-    .hero {
-      border: 1px solid var(--line);
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.9), rgba(248, 253, 251, 0.92));
-      box-shadow: var(--shadow);
-      border-radius: 1.1rem;
-      overflow: hidden;
-      margin-bottom: 2rem;
-      position: relative;
-    }
+.eyebrow {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1rem;
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid #b8d8d3;
+  background: #eff8f6;
+  border-radius: 999px;
+}
 
-    .hero::after {
-      content: "";
-      position: absolute;
-      right: -80px;
-      top: -80px;
-      width: 220px;
-      height: 220px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(15, 118, 110, 0.24), rgba(15, 118, 110, 0));
-      pointer-events: none;
-    }
+h1 {
+  font-size: clamp(2rem, 4.7vw, 3.5rem);
+  line-height: 1.1;
+  margin-bottom: 1rem;
+  letter-spacing: -0.01em;
+}
 
-    .hero-content {
-      padding: 2.2rem 2.3rem;
-    }
+.subtitle {
+  max-width: 70ch;
+  color: var(--muted);
+  font-size: clamp(1rem, 2.2vw, 1.2rem);
+}
 
-    .eyebrow {
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 0.75rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 1rem;
-      display: inline-block;
-      padding: 0.25rem 0.5rem;
-      border: 1px solid #b8d8d3;
-      background: #eff8f6;
-      border-radius: 999px;
-    }
+/* Grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1.1rem;
+  margin-bottom: 2rem;
+}
 
-    h1 {
-      font-size: clamp(2rem, 4.7vw, 3.5rem);
-      line-height: 1.1;
-      margin-bottom: 1rem;
-      letter-spacing: -0.01em;
-    }
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  padding: 1.2rem 1.25rem;
+  box-shadow: 0 8px 20px rgba(21,34,33,0.05);
+}
+.card h2 { font-size: 1.24rem; margin-bottom: 0.55rem; }
+.card p, .card li { color: #364548; }
+.card p + p { margin-top: 0.6rem; }
+.card ul { margin-left: 1.1rem; margin-top: 0.5rem; }
+.card li { margin-bottom: 0.3rem; }
 
-    .subtitle {
-      max-width: 70ch;
-      color: var(--muted);
-      font-size: clamp(1rem, 2.2vw, 1.2rem);
-    }
+.span-7 { grid-column: span 7; }
+.span-5 { grid-column: span 5; }
+.span-12 { grid-column: span 12; }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      gap: 1.1rem;
-      margin-bottom: 2rem;
-    }
+/* Results */
+.results h2 {
+  margin-bottom: 1rem;
+  font-size: 1.6rem;
+}
 
-    .card {
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: 1rem;
-      padding: 1.2rem 1.25rem;
-      box-shadow: 0 8px 20px rgba(21, 34, 33, 0.05);
-    }
+.section-label {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.section-label::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
 
-    .card h2 {
-      font-size: 1.24rem;
-      margin-bottom: 0.55rem;
-    }
+/* Figures */
+.figure-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.4rem;
+}
 
-    .card p,
-    .card li {
-      color: #364548;
-    }
+figure {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 10px 22px rgba(23,40,39,0.06);
+}
+figure img {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: #fff;
+}
 
-    .card ul {
-      margin-left: 1.1rem;
-      margin-top: 0.5rem;
-    }
+figcaption {
+  padding: 1rem 1.25rem 1.2rem;
+  color: #3f4b4d;
+  border-top: 1px solid var(--line);
+  background: #fcfbf7;
+}
 
-    .span-7 { grid-column: span 7; }
-    .span-5 { grid-column: span 5; }
-    .span-12 { grid-column: span 12; }
+.fig-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin-bottom: 0.45rem;
+  color: var(--ink);
+}
 
-    .results h2 {
-      margin-bottom: 1rem;
-      font-size: 1.6rem;
-    }
+.fig-body {
+  font-size: 0.97rem;
+  line-height: 1.7;
+  color: #4a5859;
+}
 
-    .figure-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1rem;
-    }
+.fig-body + .fig-body {
+  margin-top: 0.55rem;
+}
 
-    figure {
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: 1rem;
-      overflow: hidden;
-      box-shadow: 0 10px 22px rgba(23, 40, 39, 0.06);
-    }
+/* Frequency analysis prose box */
+.freq-box {
+  margin-top: 0.5rem;
+  border: 1px solid #b8d8d3;
+  background: linear-gradient(145deg, #f2fbf8, #f8fcfb);
+  border-radius: 1rem;
+  padding: 1.4rem 1.5rem;
+}
 
-    figure img {
-      width: 100%;
-      height: auto;
-      display: block;
-      background: #fff;
-    }
+.freq-box h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.7rem;
+  color: var(--ink);
+}
 
-    figcaption {
-      padding: 0.8rem 1rem 1rem;
-      color: #3f4b4d;
-      font-size: 0.97rem;
-      border-top: 1px solid var(--line);
-      background: #fcfbf7;
-    }
+.freq-box p {
+  font-size: 0.97rem;
+  color: #4a5859;
+  line-height: 1.75;
+}
 
-    .null {
-      margin-top: 1.2rem;
-      border: 1px solid #9bcfc7;
-      background: linear-gradient(145deg, #eff8f6, #f8fcfb);
-      border-radius: 1rem;
-      padding: 1.15rem 1.2rem;
-    }
+.freq-box p + p { margin-top: 0.7rem; }
 
-    .null h3 {
-      font-size: 1.18rem;
-      margin-bottom: 0.55rem;
-    }
+.freq-box .highlight {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.85rem;
+  background: #e2f4f0;
+  border: 1px solid #c0e3dc;
+  border-radius: 0.4rem;
+  padding: 0.65rem 1rem;
+  margin: 0.9rem 0;
+  color: #1b4d47;
+  line-height: 1.65;
+}
 
-    .null p + p {
-      margin-top: 0.5rem;
-    }
+/* Null result */
+.null {
+  margin-top: 1.4rem;
+  border: 1px solid #9bcfc7;
+  background: linear-gradient(145deg, #eff8f6, #f8fcfb);
+  border-radius: 1rem;
+  padding: 1.3rem 1.4rem;
+}
+.null h3 { font-size: 1.18rem; margin-bottom: 0.55rem; }
+.null p + p { margin-top: 0.55rem; }
+.null p { font-size: 0.97rem; color: #3a5250; line-height: 1.75; }
 
-    .footer {
-      margin-top: 1.7rem;
-      padding-top: 1rem;
-      border-top: 1px dashed #c9d8d4;
-      color: var(--muted);
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 0.86rem;
-    }
+/* Footer */
+.footer {
+  margin-top: 1.7rem;
+  padding-top: 1rem;
+  border-top: 1px dashed #c9d8d4;
+  color: var(--muted);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.86rem;
+}
 
-    .reveal {
-      opacity: 0;
-      transform: translateY(12px);
-      animation: rise 700ms ease forwards;
-    }
+/* Animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  animation: rise 700ms ease forwards;
+}
+.delay-1 { animation-delay: 120ms; }
+.delay-2 { animation-delay: 220ms; }
+.delay-3 { animation-delay: 320ms; }
+.delay-4 { animation-delay: 400ms; }
 
-    .delay-1 { animation-delay: 120ms; }
-    .delay-2 { animation-delay: 220ms; }
-    .delay-3 { animation-delay: 320ms; }
+@keyframes rise {
+  to { opacity: 1; transform: translateY(0); }
+}
 
-    @keyframes rise {
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    @media (max-width: 900px) {
-      .span-7,
-      .span-5,
-      .span-12 {
-        grid-column: 1 / -1;
-      }
-
-      .container {
-        width: min(1080px, 94vw);
-      }
-
-      .hero-content {
-        padding: 1.5rem 1.2rem;
-      }
-    }
-  </style>
+@media (max-width: 900px) {
+  .span-7, .span-5, .span-12 { grid-column: 1 / -1; }
+  .container { width: min(1080px, 94vw); }
+  .hero-content { padding: 1.5rem 1.2rem; }
+}
+</style>
 </head>
 <body>
-  <main class="container">
-    <section class="hero reveal">
-      <div class="hero-content">
-        <span class="eyebrow">MoonBirths</span>
-        <h1>Do births cluster around moon phases?</h1>
-        <p class="subtitle">
-          This project extracts human birth dates from Wikidata, maps each date to lunar cycle progress,
-          and tests for periodic structure with distribution plots and FFT analysis.
-        </p>
-      </div>
-    </section>
+<main class="container">
 
-    <section class="grid">
-      <article class="card span-7 reveal delay-1">
-        <h2>Approach</h2>
-        <p>
-          Data are extracted from Wikidata into partitioned parquet files. For each birth date,
-          lunar cycle progress is computed from astronomical ephemerides. The analysis then checks
-          whether birth counts increase near specific moon phases or show consistent spectral peaks.
-        </p>
-      </article>
-      <article class="card span-5 reveal delay-2">
-        <h2>What was tested</h2>
-        <ul>
-          <li>Global birth distribution along the lunar month</li>
-          <li>Half-century splits (1800-1999) to check temporal stability</li>
-          <li>FFT frequency content of detrended birth counts</li>
-        </ul>
-      </article>
-    </section>
-
-    <section class="results reveal delay-3">
-      <h2>Results</h2>
-      <div class="figure-grid">
-        <figure>
-          <img src="output/births_by_year.svg" alt="Distribution of records by birth year">
-          <figcaption>
-            Record availability is highly uneven by year, reflecting metadata density in Wikidata rather than population truth.
-          </figcaption>
-        </figure>
-
-        <figure>
-          <img src="output/births_lunarcycle_distributions.svg" alt="Birth distribution across the lunar cycle">
-          <figcaption>
-            Aggregated births across lunar cycle progress are broadly flat with no robust phase-specific elevation.
-          </figcaption>
-        </figure>
-
-        <figure>
-          <img src="output/births_lunarcycle_distributions_split.svg" alt="Birth distributions split by half-century">
-          <figcaption>
-            Splitting by half-century shows small fluctuations, but patterns are not stable across eras.
-          </figcaption>
-        </figure>
-
-        <figure>
-          <img src="output/fft.svg" alt="FFT period fitting per half-century">
-          <figcaption>
-            FFT peaks change with period and do not reveal a consistent lunar-linked signal shared across time windows.
-          </figcaption>
-        </figure>
-      </div>
-
-      <aside class="null">
-        <h3>Null finding: no detectable moon-birth correlation</h3>
-        <p>
-          The central outcome is a null result: this dataset does not provide evidence that birth rate is correlated
-          with moon phase. If a strong effect existed, we would expect repeatable phase concentration and a stable spectral
-          signature across half-centuries.
-        </p>
-        <p>
-          Instead, deviations are small, inconsistent over time, and compatible with noise plus sampling bias from
-          historical record coverage. In short: within this Wikidata-based analysis, moon phase is not a useful predictor
-          of birth timing.
-        </p>
-      </aside>
-
-      <p class="footer">
-        Generated from MoonBirths outputs in output/. Run python main.py to refresh figures.
+  <!-- Hero -->
+  <section class="hero reveal">
+    <div class="hero-content">
+      <span class="eyebrow">MoonBirths</span>
+      <h1>Do births cluster around moon phases?</h1>
+      <p class="subtitle">
+        This project extracts all human birth dates recorded in Wikidata, maps each date
+        to its position in the lunar cycle, and searches for any periodic signal using
+        distribution analysis and Fourier methods across two centuries of records.
       </p>
-    </section>
-  </main>
+    </div>
+  </section>
+
+  <!-- Method cards -->
+  <section class="grid">
+
+    <article class="card span-7 reveal delay-1">
+      <h2>Approach</h2>
+      <p>
+        Birth dates are extracted from the full Wikidata JSON dump via a multiprocessing
+        pipeline and stored as partitioned Parquet files. For each birth date, the lunar
+        cycle progress is computed using astronomical ephemerides from
+        <em>pyephem</em> — a value between 0 (new moon) and 1 (next new moon), passing
+        through 0.5 at full moon.
+      </p>
+      <p>
+        The resulting distribution of births across lunar phases is then analysed both
+        visually and with Fourier analysis to test whether any phase-specific elevation
+        persists across different historical periods.
+      </p>
+    </article>
+
+    <article class="card span-5 reveal delay-2">
+      <h2>What was tested</h2>
+      <ul>
+        <li>Record availability and temporal coverage by birth year</li>
+        <li>Global birth distribution across the full 29.5-day lunar cycle</li>
+        <li>Stability across half-century cohorts (1800–1999) to detect any era-specific pattern</li>
+        <li>Fourier frequency content of detrended birth-count histograms to probe for any weak but consistent periodic signal</li>
+      </ul>
+    </article>
+
+  </section>
+
+  <!-- Figures -->
+  <section class="results reveal delay-3">
+
+    <div class="section-label">Figures</div>
+
+    <div class="figure-grid">
+
+      <!-- Figure 1: births by year -->
+      <figure>
+        <img src="output/births_by_year.svg" alt="Distribution of records by birth year">
+        <figcaption>
+          <p class="fig-title">Record availability by birth year</p>
+          <p class="fig-body">
+            The bar chart shows the number of birth records per year extracted from Wikidata.
+            Coverage is strikingly uneven: before 1800 it is sparse, confined almost entirely
+            to historically prominent figures — monarchs, scientists, philosophers, military
+            commanders — whose dates of birth were preserved in written records. From the
+            mid-19th century onward, counts rise sharply as civil registration became
+            widespread across Europe and North America, and as more recent biographies
+            entered Wikidata in bulk.
+          </p>
+          <p class="fig-body">
+            This non-uniform sampling is a fundamental caveat for the entire analysis.
+            The dataset is not a random draw from all human births; it is a heavily
+            biased sample skewed toward notable individuals and toward the modern era.
+            Any lunar signal detected in the aggregate must therefore survive this
+            sampling structure to be considered meaningful.
+          </p>
+        </figcaption>
+      </figure>
+
+      <!-- Figure 2: global lunar distribution -->
+      <figure>
+        <img src="output/births_lunarcycle_distributions.svg" alt="Birth distribution across the lunar cycle">
+        <figcaption>
+          <p class="fig-title">Birth distribution across the lunar cycle — all years combined</p>
+          <p class="fig-body">
+            The x-axis spans one complete lunar cycle: 0 corresponds to new moon,
+            0.5 to full moon, and 1 to the following new moon. Each bin counts the
+            number of births occurring when the Moon was at that phase, normalised
+            so that a perfectly uniform distribution would appear as a flat line.
+          </p>
+          <p class="fig-body">
+            Across the entire dataset, the histogram is strikingly flat. There is no
+            sustained elevation around full moon — the phase most commonly invoked in
+            folk claims about lunar influence — nor around any other particular phase.
+            Fluctuations between bins are small and consistent with statistical noise
+            expected in a large but irregularly sampled population.
+          </p>
+          <p class="fig-body">
+            If the Moon exerted a meaningful influence on birth timing, we would
+            expect a reproducible peak (or trough) at one or more phase values. The
+            absence of such a feature in the aggregate distribution is the first and
+            most direct negative result.
+          </p>
+        </figcaption>
+      </figure>
+
+      <!-- Figure 3: half-century split -->
+      <figure>
+        <img src="output/births_lunarcycle_distributions_split.svg" alt="Birth distributions split by half-century">
+        <figcaption>
+          <p class="fig-title">Birth distribution by half-century (1800–1999)</p>
+          <p class="fig-body">
+            To rule out the possibility that a real signal is obscured by combining
+            very different populations, the data are split into four half-century
+            cohorts: 1800–1849, 1850–1899, 1900–1949, and 1950–1999. Each panel
+            shows the birth distribution across the lunar cycle independently for
+            that period.
+          </p>
+          <p class="fig-body">
+            The key diagnostic is consistency: a genuine lunar effect — biological,
+            gravitational, or cultural — would produce a similar pattern in every
+            cohort, since the Moon's cycle has not changed. What the figure shows
+            instead is that the small fluctuations in each panel occur at different
+            phases from cohort to cohort. A bump visible in one half-century is
+            absent or reversed in another, and no phase-specific feature recurs
+            reliably across all four windows.
+          </p>
+          <p class="fig-body">
+            This inconsistency across eras is strong evidence that the minor
+            deviations from flat in each panel reflect sampling noise and
+            record-coverage artefacts rather than any underlying lunar signal.
+          </p>
+        </figcaption>
+      </figure>
+
+    </div>
+
+    <!-- FFT prose section (replaces fft.svg figure) -->
+    <div class="freq-box reveal delay-4">
+      <h3>Frequency analysis: searching for a hidden periodic signal</h3>
+      <p>
+        Visual inspection of histograms can miss weak but consistent periodic
+        patterns. To apply a more sensitive test, a discrete Fourier transform
+        (FFT) was computed on the birth-count histogram for each half-century
+        cohort. The FFT decomposes the distribution into sinusoidal components
+        and returns the amplitude at each frequency — in this context, each
+        frequency corresponds to a hypothetical rhythmic pattern repeating
+        a given number of times per lunar cycle.
+      </p>
+      <div class="highlight">
+        If births clustered around full moon and new moon equally, we would expect
+        a peak at frequency 2 (period = half a lunar cycle, ≈ 14.75 days).
+        If they clustered around only one phase, we would expect a peak at
+        frequency 1 (period = one full cycle, ≈ 29.5 days).
+      </div>
+      <p>
+        Neither of these signatures appeared consistently. While individual
+        cohorts show spectral peaks at various frequencies, those peaks are
+        located at different frequencies in different half-centuries and their
+        amplitudes are well within the range expected from random fluctuations
+        in a dataset of this size. No frequency stands out reproducibly across
+        all four time windows.
+      </p>
+      <p>
+        The Fourier test is particularly telling because it is sensitive to
+        even subtle, persistent periodicities that might not be visible to the
+        eye. The absence of a stable dominant frequency across cohorts means
+        that, if a lunar effect on birth timing exists at all, its magnitude
+        in this dataset is indistinguishable from noise.
+      </p>
+    </div>
+
+    <!-- Null result summary -->
+    <aside class="null">
+      <h3>Conclusion: no detectable moon-birth correlation</h3>
+      <p>
+        All three lines of evidence converge on a null result. The global
+        distribution of births across lunar phases is flat. Half-century
+        cohorts show small, inconsistent fluctuations that do not repeat
+        at the same phase across eras. And the Fourier analysis finds no
+        persistent periodic signature at the lunar frequency or its harmonics.
+      </p>
+      <p>
+        Within this Wikidata-based analysis, moon phase is not a measurable
+        predictor of birth timing. The dataset's inherent sampling bias — toward
+        notable individuals and the modern era — limits its representativeness
+        of all human births, so the analysis cannot rule out a very small effect
+        in the general population. What it can say is that no effect large enough
+        to leave a trace in this sample is present.
+      </p>
+    </aside>
+
+    <p class="footer">
+      Generated from MoonBirths outputs in output/. Run <code>python main.py</code> to refresh figures.
+    </p>
+
+  </section>
+
+</main>
 </body>
 </html>
