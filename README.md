@@ -33,7 +33,7 @@ src/
 
 ```bash
 # Clone the repository
-git clone <repo-url> && cd MoonBirths
+git clone <repo-url> && cd moonbirths
 
 # Create a virtual environment and install dependencies
 uv sync          # or: pip install .

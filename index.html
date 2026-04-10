@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MoonBirths | Moon Phase and Birth Rate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f7f4ec;
+      --paper: #fffdf8;
+      --ink: #1f2a2c;
+      --muted: #5f6e70;
+      --accent: #0f766e;
+      --accent-soft: #d8efeb;
+      --line: #d6dedb;
+      --shadow: 0 18px 40px rgba(28, 47, 45, 0.09);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Fraunces", Georgia, serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 8%, #fff8d9 0%, rgba(255, 248, 217, 0) 38%),
+        radial-gradient(circle at 87% 12%, #dff4f0 0%, rgba(223, 244, 240, 0) 35%),
+        linear-gradient(180deg, #f5f1e6 0%, var(--bg) 45%, #f0ece2 100%);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: min(1080px, 92vw);
+      margin: 0 auto;
+      padding: 2rem 0 4rem;
+    }
+
+    .hero {
+      border: 1px solid var(--line);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.9), rgba(248, 253, 251, 0.92));
+      box-shadow: var(--shadow);
+      border-radius: 1.1rem;
+      overflow: hidden;
+      margin-bottom: 2rem;
+      position: relative;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -80px;
+      top: -80px;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(15, 118, 110, 0.24), rgba(15, 118, 110, 0));
+      pointer-events: none;
+    }
+
+    .hero-content {
+      padding: 2.2rem 2.3rem;
+    }
+
+    .eyebrow {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+      display: inline-block;
+      padding: 0.25rem 0.5rem;
+      border: 1px solid #b8d8d3;
+      background: #eff8f6;
+      border-radius: 999px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4.7vw, 3.5rem);
+      line-height: 1.1;
+      margin-bottom: 1rem;
+      letter-spacing: -0.01em;
+    }
+
+    .subtitle {
+      max-width: 70ch;
+      color: var(--muted);
+      font-size: clamp(1rem, 2.2vw, 1.2rem);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 1.1rem;
+      margin-bottom: 2rem;
+    }
+
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      padding: 1.2rem 1.25rem;
+      box-shadow: 0 8px 20px rgba(21, 34, 33, 0.05);
+    }
+
+    .card h2 {
+      font-size: 1.24rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .card p,
+    .card li {
+      color: #364548;
+    }
+
+    .card ul {
+      margin-left: 1.1rem;
+      margin-top: 0.5rem;
+    }
+
+    .span-7 { grid-column: span 7; }
+    .span-5 { grid-column: span 5; }
+    .span-12 { grid-column: span 12; }
+
+    .results h2 {
+      margin-bottom: 1rem;
+      font-size: 1.6rem;
+    }
+
+    .figure-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    figure {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      overflow: hidden;
+      box-shadow: 0 10px 22px rgba(23, 40, 39, 0.06);
+    }
+
+    figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      background: #fff;
+    }
+
+    figcaption {
+      padding: 0.8rem 1rem 1rem;
+      color: #3f4b4d;
+      font-size: 0.97rem;
+      border-top: 1px solid var(--line);
+      background: #fcfbf7;
+    }
+
+    .null {
+      margin-top: 1.2rem;
+      border: 1px solid #9bcfc7;
+      background: linear-gradient(145deg, #eff8f6, #f8fcfb);
+      border-radius: 1rem;
+      padding: 1.15rem 1.2rem;
+    }
+
+    .null h3 {
+      font-size: 1.18rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .null p + p {
+      margin-top: 0.5rem;
+    }
+
+    .footer {
+      margin-top: 1.7rem;
+      padding-top: 1rem;
+      border-top: 1px dashed #c9d8d4;
+      color: var(--muted);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.86rem;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(12px);
+      animation: rise 700ms ease forwards;
+    }
+
+    .delay-1 { animation-delay: 120ms; }
+    .delay-2 { animation-delay: 220ms; }
+    .delay-3 { animation-delay: 320ms; }
+
+    @keyframes rise {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .span-7,
+      .span-5,
+      .span-12 {
+        grid-column: 1 / -1;
+      }
+
+      .container {
+        width: min(1080px, 94vw);
+      }
+
+      .hero-content {
+        padding: 1.5rem 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="hero reveal">
+      <div class="hero-content">
+        <span class="eyebrow">MoonBirths</span>
+        <h1>Do births cluster around moon phases?</h1>
+        <p class="subtitle">
+          This project extracts human birth dates from Wikidata, maps each date to lunar cycle progress,
+          and tests for periodic structure with distribution plots and FFT analysis.
+        </p>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card span-7 reveal delay-1">
+        <h2>Approach</h2>
+        <p>
+          Data are extracted from Wikidata into partitioned parquet files. For each birth date,
+          lunar cycle progress is computed from astronomical ephemerides. The analysis then checks
+          whether birth counts increase near specific moon phases or show consistent spectral peaks.
+        </p>
+      </article>
+      <article class="card span-5 reveal delay-2">
+        <h2>What was tested</h2>
+        <ul>
+          <li>Global birth distribution along the lunar month</li>
+          <li>Half-century splits (1800-1999) to check temporal stability</li>
+          <li>FFT frequency content of detrended birth counts</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="results reveal delay-3">
+      <h2>Results</h2>
+      <div class="figure-grid">
+        <figure>
+          <img src="output/births_by_year.svg" alt="Distribution of records by birth year">
+          <figcaption>
+            Record availability is highly uneven by year, reflecting metadata density in Wikidata rather than population truth.
+          </figcaption>
+        </figure>
+
+        <figure>
+          <img src="output/births_lunarcycle_distributions.svg" alt="Birth distribution across the lunar cycle">
+          <figcaption>
+            Aggregated births across lunar cycle progress are broadly flat with no robust phase-specific elevation.
+          </figcaption>
+        </figure>
+
+        <figure>
+          <img src="output/births_lunarcycle_distributions_split.svg" alt="Birth distributions split by half-century">
+          <figcaption>
+            Splitting by half-century shows small fluctuations, but patterns are not stable across eras.
+          </figcaption>
+        </figure>
+
+        <figure>
+          <img src="output/fft.svg" alt="FFT period fitting per half-century">
+          <figcaption>
+            FFT peaks change with period and do not reveal a consistent lunar-linked signal shared across time windows.
+          </figcaption>
+        </figure>
+      </div>
+
+      <aside class="null">
+        <h3>Null finding: no detectable moon-birth correlation</h3>
+        <p>
+          The central outcome is a null result: this dataset does not provide evidence that birth rate is correlated
+          with moon phase. If a strong effect existed, we would expect repeatable phase concentration and a stable spectral
+          signature across half-centuries.
+        </p>
+        <p>
+          Instead, deviations are small, inconsistent over time, and compatible with noise plus sampling bias from
+          historical record coverage. In short: within this Wikidata-based analysis, moon phase is not a useful predictor
+          of birth timing.
+        </p>
+      </aside>
+
+      <p class="footer">
+        Generated from MoonBirths outputs in output/. Run python main.py to refresh figures.
+      </p>
+    </section>
+  </main>
+</body>
+</html>

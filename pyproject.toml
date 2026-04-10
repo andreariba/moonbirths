@@ -6,10 +6,12 @@ readme = "README.md"
 requires-python = ">=3.13.7"
 dependencies = [
     "ephem>=4.2.1",
+    "kaleido>=1.2.0",
     "nbformat>=4.2.0",
     "orjson>=3.11.8",
     "plotly[express]>=6.6.0",
     "polars>=1.39.3",
+    "pyarrow>=23.0.1",
     "requests>=2.33.1",
     "scipy>=1.17.1",
     "tqdm>=4.67.3",
