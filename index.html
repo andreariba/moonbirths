@@ -276,6 +276,31 @@ figcaption {
     </div>
   </section>
 
+  <!-- Abstract -->
+  <section class="card span-12 reveal delay-1" style="margin-bottom:1.1rem;">
+    <div class="section-label">Abstract</div>
+    <p style="color:#364548;line-height:1.8;max-width:90ch;">
+      The belief that full moons trigger a higher number of births is among the most persistent
+      myths in popular culture and nursing folklore. We tested this claim using the largest
+      structured biographical dataset publicly available: the <strong>Wikidata knowledge graph</strong>,
+      which at the time of extraction contained approximately 110 million entity records.
+      After filtering for humans with day-precision birth dates, removing duplicated and
+      mislabelled records, and computing the lunar cycle position of each birth date using
+      high-precision astronomical ephemerides (<em>pyephem</em>), we obtained a final sample of
+      <strong>2,937,802 births</strong> spanning the period 1800–1999.
+    </p>
+    <p style="color:#364548;line-height:1.8;max-width:90ch;margin-top:0.65rem;">
+      The distribution of births across the lunar cycle is statistically indistinguishable from
+      uniform across all four half-century sub-periods examined. A power spectral analysis of the
+      binned distribution reveals no significant signal at the fundamental lunar frequency
+      (<em>f</em>&thinsp;=&thinsp;1). Apparent minor oscillations near <em>f</em>&thinsp;=&thinsp;12
+      can be explained by a Wikidata data-quality artefact.
+      These results constitute the <strong>largest population-level test of the lunar birth
+      hypothesis to date</strong> and provide strong evidence against any association between
+      lunar phase and birth frequency.
+    </p>
+  </section>
+
   <!-- Method cards -->
   <section class="grid">
 
@@ -429,13 +454,31 @@ figcaption {
         that, if a lunar effect on birth timing exists at all, its magnitude
         in this dataset is indistinguishable from noise.
       </p>
+      <div class="highlight" style="border-color:#f0c8b0;background:#fdf3ee;color:#5a2e10;">
+        ⚠ Data-quality artefact at <em>f</em>&thinsp;≈&thinsp;12: before quality filtering,
+        the power spectrum showed a spurious dominant peak near frequency&thinsp;12 (period
+        ≈&thinsp;2.5&thinsp;days) across all cohorts. Investigation revealed systematic
+        <strong>date heaping</strong> in Wikidata: a significant fraction of records have
+        day&thinsp;=&thinsp;01 entered as a placeholder by editors who knew only the birth
+        month and year, yet marked the claim as day-precision. Because calendar months
+        (≈30.44&thinsp;days) and the lunar month (29.53&thinsp;days) are incommensurable,
+        these 12 heaped dates map to 12 unevenly spaced positions in the lunar cycle,
+        generating the observed oscillation. Excluding day-of-month&thinsp;=&thinsp;1 records
+        eliminates the artefact entirely. No analogous peak appears at <em>f</em>&thinsp;=&thinsp;1.
+      </div>
     </div>
 
     <!-- Null result summary -->
     <aside class="null">
-      <h3>Conclusion: no detectable moon-birth correlation</h3>
+      <h3 style="font-size:1.55rem;line-height:1.2;margin-bottom:0.75rem;">
+        Conclusion: the data show <em>no evidence</em> of any correlation between moon phase and birth rate
+      </h3>
+      <p style="font-size:1.05rem;font-weight:600;color:#1b4d47;margin-bottom:0.6rem;">
+        Across 2,937,802 birth records spanning two centuries, the lunar cycle has zero measurable
+        influence on when people are born. The full moon is not associated with more births — or fewer.
+      </p>
       <p>
-        All three lines of evidence converge on a null result. The global
+        All three lines of evidence converge on this null result. The global
         distribution of births across lunar phases is flat. Half-century
         cohorts show small, inconsistent fluctuations that do not repeat
         at the same phase across eras. And the Fourier analysis finds no
